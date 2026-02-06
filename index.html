@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Murei 沐芮 | 專業美學與身心守護</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --morandi-bg: #F2EFE9;
+            --morandi-sage: #8E9775;
+            --morandi-taupe: #A5A58D;
+            --morandi-rose: #B4A0A0;
+            --morandi-slate: #4A4E69;
+            --morandi-dark: #2D2F36;
+            --morandi-gold: #C2A385;
+        }
+
+        body {
+            background-color: var(--morandi-bg);
+            color: #5E5E5E;
+            font-family: 'Noto Sans TC', sans-serif;
+            letter-spacing: 0.05em;
+        }
+
+        .serif { font-family: 'Noto Serif TC', serif; }
+
+        /* 分頁導航樣式 */
+        .nav-tab {
+            @apply px-5 py-3 text-sm tracking-widest transition-all relative whitespace-nowrap;
+            color: #A0A0A0;
+        }
+        .nav-tab.active {
+            color: var(--morandi-slate);
+            font-weight: 600;
+        }
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 2px;
+            background-color: var(--morandi-sage);
+        }
+
+        /* 卡片通用樣式 */
+        .price-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            border-left: 4px solid var(--morandi-sage);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            border-radius: 0 12px 12px 0;
+            transition: all 0.3s ease;
+        }
+
+        /* 塔羅套餐暗色卡片 */
+        .tarot-package-card {
+            background: var(--morandi-dark);
+            border: 1px solid rgba(194, 163, 133, 0.3);
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .tarot-package-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: var(--morandi-gold);
+            opacity: 0.6;
+        }
+        .tarot-package-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--morandi-gold);
+        }
+
+        /* 能量加強選項樣式 */
+        .upgrade-pill {
+            background-color: white;
+            border: 1px solid #E5E1D8;
+            border-radius: 12px;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* 動畫 */
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="p-4 md:p-12 lg:p-20">
+
+    <div class="max-w-xl mx-auto">
+        <!-- 品牌標頭 -->
+        <header class="text-center mb-12">
+            <h1 class="serif text-4xl md:text-5xl tracking-[0.2em] text-[#4A4E69] mb-3">Murei 沐芮</h1>
+            <p class="text-[10px] uppercase tracking-[0.5em] text-gray-400">Skin · Lash · Tarot · Magic</p>
+            <div class="h-[1px] w-12 bg-gray-300 mx-auto mt-8 opacity-50"></div>
+        </header>
+
+        <!-- 主分頁導航 -->
+        <nav class="flex justify-between border-b border-gray-200 mb-12 overflow-x-auto scrollbar-hide">
+            <button onclick="showPage('skin')" id="btn-skin" class="nav-tab active">肌膚美睫</button>
+            <button onclick="showPage('tarot')" id="btn-tarot" class="nav-tab">線上塔羅</button>
+            <button onclick="showPage('magic')" id="btn-magic" class="nav-tab">魔法代燒</button>
+        </nav>
+
+        <!-- [ 第一頁：肌膚美睫 ] -->
+        <div id="page-skin" class="page-content fade-in">
+            <section class="mb-12">
+                <div class="flex items-center gap-3 mb-8">
+                    <h2 class="serif text-xl text-gray-700 tracking-widest">肌膚管理</h2>
+                    <div class="h-px flex-grow bg-gray-200"></div>
+                </div>
+                
+                <div class="price-card p-6 mb-5 border-l-gray-300 opacity-60">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex items-center">
+                            <h3 class="font-medium text-gray-500">水光炸彈管理</h3>
+                            <span class="ml-3 text-[9px] bg-gray-200 text-gray-500 px-2 py-0.5 rounded tracking-tighter uppercase font-bold">Coming Soon</span>
+                        </div>
+                        <p class="serif text-xl font-bold text-gray-300">$1,400</p>
+                    </div>
+                    <p class="text-[11px] text-gray-400">韓國 Civasan 專業水光系統。即將推出，敬請期待。</p>
+                </div>
+
+                <div class="price-card p-6 mb-5 border-l-[var(--morandi-taupe)]">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex items-center">
+                            <span class="bg-[#A5A58D] text-white text-[9px] px-1.5 py-0.5 rounded mr-2 font-bold uppercase">MTS</span>
+                            <h3 class="font-medium text-gray-700">葉綠素控油管理</h3>
+                        </div>
+                        <p class="serif text-xl font-bold text-[#4A4E69]">$1,400</p>
+                    </div>
+                    <p class="text-[11px] text-gray-500 leading-relaxed">調節皮脂腺分泌，平衡油水。時程約 70 分鐘。</p>
+                </div>
+
+                <div class="price-card p-6 mb-5 border-l-[#C0C0C0]">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-medium text-gray-700">ISOV 專業護理</h3>
+                        <p class="serif text-xl font-bold text-[#4A4E69]">$1,000</p>
+                    </div>
+                    <p class="text-[11px] text-gray-500 leading-relaxed">韓國專業臨床護理。穩定受損屏障，還原健康肌膚。時程約 70 分鐘。</p>
+                </div>
+
+                <!-- Add-on -->
+                <div class="mt-10 p-5 border-2 border-dashed border-gray-200 rounded-2xl flex justify-between items-center bg-white/30">
+                    <div>
+                        <h4 class="text-xs font-bold text-gray-600 tracking-widest uppercase">加購：深層臉部按摩 + 頭療</h4>
+                        <p class="text-[10px] text-gray-400 mt-1">⏱ +20 min ｜ 專業淋巴手技 ｜ 釋放壓力</p>
+                    </div>
+                    <span class="serif text-xl font-bold text-[#4A4E69]">+$200</span>
+                </div>
+            </section>
+
+            <section>
+                <div class="flex items-center gap-3 mb-8">
+                    <h2 class="serif text-xl text-gray-700 tracking-widest">美睫項目</h2>
+                    <div class="h-px flex-grow bg-gray-200"></div>
+                </div>
+                <div class="price-card p-6 border-l-[var(--morandi-rose)]">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-medium text-gray-700">翹睫管理 <span class="text-[9px] text-[#B4A0A0] ml-2 font-bold uppercase tracking-tighter">Offer</span></h3>
+                        <p class="serif text-xl font-bold text-[#4A4E69]">$600</p>
+                    </div>
+                    <p class="text-[11px] text-gray-500 leading-relaxed">專業客製化捲翹弧度，營造清新眼神。時程約 60 分鐘。</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- [ 第二頁：線上塔羅 ] -->
+        <div id="page-tarot" class="page-content hidden fade-in">
+            <section class="mb-12">
+                <div class="text-center mb-12">
+                    <h2 class="serif text-2xl text-gray-700 tracking-[0.3em] mb-2">靈魂對話 ｜ 線上占卜</h2>
+                    <p class="text-[10px] text-gray-400 uppercase tracking-[0.2em]">Seek Guidance from the Universe</p>
+                </div>
+
+                <!-- 基礎單項 -->
+                <div class="grid grid-cols-2 gap-4 mb-12">
+                    <div class="p-6 bg-white rounded-2xl border border-gray-100 shadow-sm text-center">
+                        <h4 class="text-xs text-gray-500 mb-2 font-medium">單題占卜</h4>
+                        <p class="serif text-2xl font-bold text-gray-700">$150</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-2xl border border-gray-100 shadow-sm text-center">
+                        <h4 class="text-xs text-gray-500 mb-2 font-medium">三題優惠</h4>
+                        <p class="serif text-2xl font-bold text-gray-700">$400</p>
+                    </div>
+                </div>
+
+                <!-- 超值套餐組合 -->
+                <h3 class="serif text-xs text-gray-400 mb-6 tracking-widest uppercase text-center font-bold">主題套餐 $999 ｜ 均贈天使牌指引</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
+                    <!-- 事業套餐 -->
+                    <div class="tarot-package-card p-6">
+                        <h4 class="serif text-lg text-white mb-5 flex justify-between items-center">卓越事業 <span class="text-sm text-[#C2A385] font-bold">$999</span></h4>
+                        <ul class="text-[10px] text-gray-400 space-y-3 list-decimal pl-4">
+                            <li>目前工作的發展趨勢</li><li>轉職或跳槽的時機建議</li><li>職場貴人與小人狀況</li><li>工作中的潛在挑戰</li><li>未來三個月事業運勢</li>
+                        </ul>
+                    </div>
+                    <!-- 戀愛套餐 -->
+                    <div class="tarot-package-card p-6">
+                        <h4 class="serif text-lg text-white mb-5 flex justify-between items-center">戀愛指南 <span class="text-sm text-[#C2A385] font-bold">$999</span></h4>
+                        <ul class="text-[10px] text-gray-400 space-y-3 list-decimal pl-4">
+                            <li>他對你的想法</li><li>你們適合嗎</li><li>相處具體建議</li><li>未來三月感情運勢</li><li>突破愛情盲點</li>
+                        </ul>
+                    </div>
+                    <!-- 複合套餐 -->
+                    <div class="tarot-package-card p-6">
+                        <h4 class="serif text-lg text-white mb-5 flex justify-between items-center">感情複合 <span class="text-sm text-[#C2A385] font-bold">$999</span></h4>
+                        <ul class="text-[10px] text-gray-400 space-y-3 list-decimal pl-4">
+                            <li>他對複合的真實態度</li><li>他對你現在的想法</li><li>未來三月複合機率</li><li>你需要調整的部分</li><li>目前關係核心阻礙</li>
+                        </ul>
+                    </div>
+                    <!-- 暗戀套餐 -->
+                    <div class="tarot-package-card p-6">
+                        <h4 class="serif text-lg text-white mb-5 flex justify-between items-center">緣來暗戀 <span class="text-sm text-[#C2A385] font-bold">$999</span></h4>
+                        <ul class="text-[10px] text-gray-400 space-y-3 list-decimal pl-4">
+                            <li>他喜歡你嗎？</li><li>他是我的正緣嗎？</li><li>他理想中的愛情模樣</li><li>他現在是否有心儀對象</li><li>目前是否適合展開追求</li>
+                        </ul>
+                    </div>
+                    <!-- 桃花套餐 -->
+                    <div class="tarot-package-card p-6 md:col-span-2">
+                        <h4 class="serif text-lg text-white mb-5 flex justify-between items-center">旺桃花運 <span class="text-sm text-[#C2A385] font-bold">$999</span></h4>
+                        <ul class="text-[10px] text-gray-400 space-y-3 list-decimal pl-4">
+                            <li>未來三個月的桃花趨勢</li><li>如何提升個人磁場</li><li>什麼樣的人適合你</li><li>自我提升關鍵點</li><li>突破過往戀愛盲點</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 服務須知 -->
+                <div class="p-8 border border-[#D1CDC4] rounded-2xl text-[11px] text-gray-500 space-y-6 bg-white/40">
+                    <h5 class="serif text-center text-gray-600 text-sm tracking-widest italic">📜 占卜服務須知</h5>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-1">
+                            <p class="font-bold text-gray-700 flex items-center gap-2">⏱️ 24H 常規回覆</p>
+                            <p>報告將於 24 小時內發送。</p>
+                        </div>
+                        <div class="space-y-1">
+                            <p class="font-bold text-gray-700 flex items-center gap-2">🚀 加急回覆服務</p>
+                            <p>2 小時內回覆分析。 <span class="font-bold text-[#8E9775]">+$200</span></p>
+                        </div>
+                    </div>
+                    <div class="pt-6 border-t border-gray-200 flex justify-between items-center">
+                        <p class="font-bold text-gray-700 flex items-center gap-2">🌙 深夜諮詢 (12AM後)</p>
+                        <p class="font-bold text-[#B4A0A0]">服務費 +$200</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- [ 第三頁：魔法代燒 ] -->
+        <div id="page-magic" class="page-content hidden fade-in">
+            <section class="mb-12">
+                <div class="text-center mb-12">
+                    <h2 class="serif text-2xl text-gray-700 tracking-widest mb-2">魔法許願代燒</h2>
+                    <p class="text-[11px] text-gray-400">儀式代燒單顆 $399 ｜ 效用維持一週</p>
+                </div>
+
+                <!-- 核心代燒 -->
+                <div class="space-y-4 mb-10">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-[#C2A385]">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="font-bold text-gray-700">✨ 金箔款：招財事業</h3>
+                            <span class="serif text-xl font-bold text-[#C2A385]">$399</span>
+                        </div>
+                        <p class="text-[11px] text-gray-500">主攻招財、守財、事業升遷。</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-[#B4A0A0]">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="font-bold text-gray-700">🌸 紫花款：魅力與情感</h3>
+                            <span class="serif text-xl font-bold text-[#B4A0A0]">$399</span>
+                        </div>
+                        <p class="text-[11px] text-gray-500">提升個人魅力、感情及人際關係。</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-[#8E9775]">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="font-bold text-gray-700">🌿 草藥款：能量淨化</h3>
+                            <span class="serif text-xl font-bold text-[#8E9775]">$399</span>
+                        </div>
+                        <p class="text-[11px] text-gray-500">排除負能量、環境淨化與穩定。</p>
+                    </div>
+                </div>
+
+                <!-- 能量加強 -->
+                <div class="mb-12">
+                    <div class="flex items-center gap-3 mb-6">
+                        <h3 class="serif text-sm text-gray-500 tracking-widest uppercase">能量加強方案</h3>
+                        <div class="h-px flex-grow bg-gray-200"></div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="upgrade-pill">
+                            <span class="text-xs font-bold text-gray-600">招財加強</span>
+                            <span class="serif font-bold text-[#C2A385]">+$199</span>
+                        </div>
+                        <div class="upgrade-pill">
+                            <span class="text-xs font-bold text-gray-600">感情加強</span>
+                            <span class="serif font-bold text-[#B4A0A0]">+$199</span>
+                        </div>
+                        <div class="upgrade-pill">
+                            <span class="text-xs font-bold text-gray-600">淨化加強</span>
+                            <span class="serif font-bold text-[#8E9775]">+$199</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 流程 -->
+                <div class="bg-gray-800 text-white p-8 rounded-3xl mb-12 shadow-xl text-center">
+                    <h3 class="serif mb-8 text-[#C2A385] tracking-widest uppercase">代燒步驟</h3>
+                    <div class="space-y-6 text-[11px] opacity-90 leading-relaxed text-left max-w-xs mx-auto">
+                        <div class="flex gap-4">
+                            <span class="w-6 h-6 bg-[#C2A385] rounded-full flex items-center justify-center text-[10px] flex-shrink-0 text-white font-bold italic">1</span>
+                            <p>完成預約後，提供<strong>姓名、西元年月日及清晰願望</strong>。</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="w-6 h-6 bg-[#C2A385] rounded-full flex items-center justify-center text-[10px] flex-shrink-0 text-white font-bold italic">2</span>
+                            <p><strong>24 小時內</strong>執行儀式並回傳實拍照。</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="w-6 h-6 bg-[#C2A385] rounded-full flex items-center justify-center text-[10px] flex-shrink-0 text-white font-bold italic">3</span>
+                            <p>請保持<strong>耐心感受與相信</strong>，讓魔法緩緩生效。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 頁尾 -->
+        <footer class="mt-20 text-center pb-20">
+            <p class="text-[10px] text-gray-400 tracking-[0.4em] mb-4 uppercase font-medium">Murei Studio 沐芮</p>
+            <div class="flex justify-center items-center gap-4 text-[10px] text-gray-500 font-light mb-8">
+                <span>台南市善化區 LM 特區</span>
+                <span class="w-1 h-1 bg-gray-300 rounded-full"></span>
+                <span>採預約制</span>
+            </div>
+            <p class="text-[9px] text-gray-300 tracking-widest italic opacity-50">© 2026 Murei 沐芮. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('page-' + pageId).classList.remove('hidden');
+            document.getElementById('btn-' + pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
